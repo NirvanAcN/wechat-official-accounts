@@ -1,0 +1,61 @@
+{
+  "name": "wechat-pub",
+  "version": "1.0.0",
+  "description": "MCP server + CLI for scraping WeChat Official Account articles",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "wechat-pub": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "config.example.json",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc",
+    "start": "node dist/index.js",
+    "cli": "tsx src/cli.ts",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "wechat",
+    "scraping",
+    "weixin",
+    "official-account",
+    "article-parser"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NirvanAcN/wechat-official-accounts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NirvanAcN/wechat-official-accounts/issues"
+  },
+  "homepage": "https://github.com/NirvanAcN/wechat-official-accounts#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "wechat-pub contributors",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cheerio": "^1.2.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  }
+}
